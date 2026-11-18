@@ -4,14 +4,15 @@ import map from '../data/images/location/nemo-location.png';
 
 export interface Props {
   year?: number;
+  past?: boolean;
 }
-const { year = 2026 } = Astro.props;
+const { year = 2026, past = false } = Astro.props;
 ---
 
 <section>
   <h2>Conference Location</h2>
   <p>
-    Do iOS {year} takes place at <strong>NEMO Science Museum</strong> in central Amsterdam,
+    Do iOS {year} {past ? "took place" : "takes place"} at <strong>NEMO Science Museum</strong> in central Amsterdam,
     a short walk from Amsterdam Central Station.
   </p>
   <address class="venue-address">

@@ -7,7 +7,7 @@ import { typeLabel } from "../lib/schedule";
 const days = await loadSchedule();
 const pageTitle = "Schedule — Do iOS 2026";
 const pageDescription =
-  "What is on now at Do iOS 2026. Phone schedule for the workshops on 10 November and talks on 11–12 November at NEMO Science Museum, Amsterdam.";
+  "The Do iOS 2026 schedule. Workshops on 10 November and talks on 11–12 November at NEMO Science Museum, Amsterdam.";
 ---
 
 <Layout title={pageTitle} description={pageDescription} theme="2026" nav="compact">
@@ -19,14 +19,11 @@ const pageDescription =
     <header class="now-header">
       <p class="eyebrow">Do iOS 2026 · NEMO Science Museum</p>
       <h1>Schedule</h1>
-      <p class="lede">What is on now, and the rest of the day. Times are Amsterdam time.</p>
+      <p class="lede">Do iOS 2026 has taken place. This is the timetable from November 10–12. Times are Amsterdam time.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/schedule.ics">Add to Calendar</a>
-        <a class="btn btn-ghost" href="webcal://do-ios.com/schedule.ics">Subscribe for updates</a>
+        <a class="btn btn-ghost" href="/#agenda">Talks on the homepage</a>
       </div>
-      <p class="fine">
-        Add it before you arrive so the schedule stays on your phone if the Wi-Fi is busy. Subscribe if you want newly announced titles to update in Calendar.
-      </p>
     </header>
 
     <div class="day-switch" role="tablist" aria-label="Conference days">
