@@ -9,9 +9,9 @@ export interface Props {
 const { year = 2027, past = false } = Astro.props;
 ---
 
-<section id="location">
+<section id="location" class="location">
   <h2>Conference Location</h2>
-  <p>
+  <p class="location-intro">
     Do iOS {year} {past ? "took place" : "takes place"} at <strong>NEMO Science Museum</strong> in central Amsterdam,
     a short walk from Amsterdam Central Station.
   </p>
@@ -20,106 +20,91 @@ const { year = 2027, past = false } = Astro.props;
     Oosterdok 2<br />
     1011 VX Amsterdam, Netherlands
   </address>
-  <a
-    href='http://maps.apple.com/?address=Oosterdok+2+Amsterdam&q=NEMO+Science+Museum'
-    class='map'
-  >
-    <img src={map.src} alt="A map showing the Nemo Science Museum's location." />
-    <div class='details'>
-      <p class='address'>
-        <span>Nemo Science Museum</span>
-        <span>Oosterdok 2</span>
-        <span>1011 VX Amsterdam</span>
-      </p>
-      <img src={nemo.src} alt='The Nemo Science museum.' />
-    </div>
-  </a>
+  <div class="location-media">
+    <img class="venue-photo" src={nemo.src} alt="NEMO Science Museum on the Amsterdam waterfront." />
+    <a
+      href="http://maps.apple.com/?address=Oosterdok+2+Amsterdam&q=NEMO+Science+Museum"
+      class="map-link"
+    >
+      <img src={map.src} alt="Map showing NEMO Science Museum near Amsterdam Central Station." />
+      <span class="map-label">Open in Maps</span>
+    </a>
+  </div>
 </section>
 
 <style>
-  :root {
-    --opacity: 1;
-    --bottom: 0;
-    --scale: 1.5;
+  .location-intro {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--text-secondary, var(--secondary-text-color, #666));
+    margin: 0 0 1rem;
+    max-width: 40rem;
   }
 
   .venue-address {
     font-style: normal;
-    font-size: 18px;
-    line-height: 28px;
+    font-size: 1.05rem;
+    line-height: 1.55;
     margin: 0 0 1.5rem;
-    color: var(--primary-text-color);
+    color: var(--text-primary, var(--primary-text-color, #333));
   }
 
   h2 {
-    font-size: 36px;
-    line-height: 48px;
-    letter-spacing: -1px;
-    font-weight: 800;
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 750;
+    margin: 0 0 0.75rem;
   }
 
-  .map {
+  .location-media {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1rem;
+  }
+
+  .venue-photo,
+  .map-link img {
     display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  .map-link {
     position: relative;
+    display: block;
     border-radius: 1rem;
     overflow: hidden;
+    text-decoration: none;
   }
 
-  @media only screen and (min-width: 600px) {
-    .map:hover {
-      --opacity: 0.3;
-      --bottom: -3rem;
-      --scale: 1;
-    }
-  }
-
-  .map > img {
-    scale: var(--scale);
-    transition: all 0.2s ease-in-out;
-  }
-
-  img {
-    width: 100%;
-    border-radius: 1rem;
-  }
-
-  .details {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+  .map-label {
     position: absolute;
-    bottom: var(--bottom);
-    opacity: var(--opacity);
-    backdrop-filter: blur(20px);
-    transition: all 0.2s ease-in-out;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.5rem;
+    background: rgba(12, 31, 46, 0.88);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 650;
   }
 
-  .address {
-    font-size: 18px;
-    line-height: 28px;
-    margin: auto;
-    color: black;
+  .map-link:hover .map-label {
+    background: var(--teal, #1f8a8a);
   }
 
-  .address span {
-    display: block;
-  }
-
-  .address span:nth-child(1) {
-    font-weight: bold;
-  }
-
-  @media only screen and (max-width: 600px) {
-    .details {
+  @media (max-width: 768px) {
+    .location-media {
       grid-template-columns: 1fr;
-      position: relative;
-      padding: 2rem 0;
     }
 
-    .details img {
-      position: absolute;
-      z-index: -10;
-      opacity: 0.6;
+    .venue-photo,
+    .map-link img {
+      max-height: 220px;
     }
   }
 </style>
