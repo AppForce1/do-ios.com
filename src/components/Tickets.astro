@@ -3,7 +3,7 @@ interface Props {
   shop?: string;
 }
 
-const { shop = "do-ios-2026" } = Astro.props;
+const { shop = "do-ios-2027" } = Astro.props;
 const paydroUrl = `https://appforce1.paydro.com/${shop}`;
 const embedUrl = `${paydroUrl}/embed?embed=true&header=false&info=false&map=false&social=false`;
 ---
@@ -16,16 +16,16 @@ const embedUrl = `${paydroUrl}/embed?embed=true&header=false&info=false&map=fals
 
   <ul class="tickets-types">
     <li>
-      <strong>Workshop tickets</strong> — <span class="tickets-date">November 10</span>
-      <span class="tickets-detail">Full-day workshops with Daniel Steinberg and Peter Friese (workshop day only).</span>
+      <strong>Workshop tickets</strong> — <span class="tickets-date">November 2</span>
+      <span class="tickets-detail">Full-day workshops (workshop day only). Speakers will be announced.</span>
     </li>
     <li>
-      <strong>Conference tickets</strong> — <span class="tickets-date">November 11 &amp; 12</span>
+      <strong>Conference tickets</strong> — <span class="tickets-date">November 3 &amp; 4</span>
       <span class="tickets-detail">Two days of talks at NEMO Science Museum.</span>
     </li>
     <li>
-      <strong>Workshop + conference</strong> — <span class="tickets-date">November 10–12</span>
-      <span class="tickets-detail">Workshop day plus both conference days, including workshops with Daniel Steinberg and Peter Friese.</span>
+      <strong>Workshop + conference</strong> — <span class="tickets-date">November 2–4</span>
+      <span class="tickets-detail">Workshop day plus both conference days.</span>
     </li>
   </ul>
 
