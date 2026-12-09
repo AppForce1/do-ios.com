@@ -1,0 +1,182 @@
+---
+import nemo from "../data/images/location/nemo.jpeg";
+---
+
+<section class="hero" aria-label="Do iOS 2027">
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-photo" src={nemo.src} alt="" width={nemo.width} height={nemo.height} />
+    <div class="hero-veil"></div>
+  </div>
+
+  <div class="hero-inner">
+    <h1>
+      <span class="brand">Do iOS</span>
+      <span class="year">2027</span>
+    </h1>
+    <p class="hero-line">
+      Three days of workshops, talks, and community — back at NEMO on the Amsterdam waterfront, November&nbsp;2&ndash;4.
+    </p>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#newsletter">Get updates</a>
+      <a class="btn btn-ghost" href="#days">See the dates</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: white;
+    min-height: min(86vh, 700px);
+    display: flex;
+    align-items: center;
+    margin: 0 0 1.5rem;
+    width: 100%;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 40%;
+    transform: scale(1.06);
+    animation: hero-drift 22s var(--ease-out) infinite alternate;
+  }
+
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-overlay);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 3.75rem 1rem;
+    animation: hero-rise 0.9s var(--ease-out) both;
+  }
+
+  h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 0.45em;
+    margin: 0 0 1rem;
+    line-height: 0.95;
+  }
+
+  .brand,
+  .year {
+    font-size: clamp(3rem, 11vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+
+  .year {
+    color: #7fd4d0;
+  }
+
+  .hero-line {
+    margin: 0 0 2rem;
+    max-width: 28rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.9);
+    animation: hero-rise 0.9s var(--ease-out) 0.12s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    animation: hero-rise 0.9s var(--ease-out) 0.22s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.95rem 1.55rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: transform 0.25s var(--ease-out), background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-ghost:hover {
+    border-color: white;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-drift {
+    from {
+      transform: scale(1.06) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: min(72vh, 580px);
+    }
+
+    .hero-inner {
+      padding: 2.75rem 1rem;
+    }
+
+    .hero-cta {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      max-width: 22rem;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+</style>

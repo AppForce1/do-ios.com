@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Card from "../components/Card.astro";
+import "../styles/theme-2027.css";
+import Hero2027 from "../components/Hero2027.astro";
 import Location from "../components/Location.astro";
 import Partners from "../components/Partners.astro";
 import Footer from "../components/Footer.astro";
@@ -8,201 +9,306 @@ import Footer from "../components/Footer.astro";
 const pageTitle = "Do iOS 2027 — iOS Developer Conference in Amsterdam";
 const pageDescription =
   "Join Do iOS 2027 in Amsterdam, November 2–4. Workshops on Nov 2 and talks on Nov 3–4 at NEMO Science Museum.";
+
+const days = [
+  {
+    date: "November 2",
+    weekday: "Tuesday",
+    title: "Workshops",
+    detail: "A full day of hands-on sessions. Speakers and topics announced soon.",
+  },
+  {
+    date: "November 3",
+    weekday: "Wednesday",
+    title: "Conference day 1",
+    detail: "Talks, lunch, and the evening community dinner at NEMO.",
+  },
+  {
+    date: "November 4",
+    weekday: "Thursday",
+    title: "Conference day 2",
+    detail: "More talks and time with Europe’s iOS developer community.",
+  },
+];
 ---
 
 <Layout title={pageTitle} description={pageDescription} theme="2027">
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <h1>Do iOS <span class="text-gradient">2027</span></h1>
-        <h3>iOS Developer Conference</h3>
-        <p>
-          Join us for the 2027 edition of one of Europe's premier iOS developer
-          conferences. Three days of workshops, talks, and networking in the heart of
-          Amsterdam.
+  <main class="page-2027">
+    <Hero2027 />
+
+    <section id="newsletter" class="band newsletter">
+      <div class="band-inner">
+        <h2 class="section-heading">Stay in the loop</h2>
+        <p class="section-lead">
+          Dates are set for November&nbsp;2&ndash;4, 2027. Subscribe for the call for papers, tickets, and lineup news.
+        </p>
+        <form
+          action="https://sendy.appforce1.net/subscribe"
+          method="POST"
+          accept-charset="utf-8"
+          class="newsletter-form"
+        >
+          <label class="sr-only" for="email">Email address</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Your email address"
+            required
+          />
+          <div style="display: none;" aria-hidden="true">
+            <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="submit-button">Subscribe</button>
+          <input type="hidden" name="list" value="AdW3A892ID2J58BxyArjRhFw" />
+          <input type="hidden" name="subform" value="yes" />
+        </form>
+      </div>
+    </section>
+
+    <section id="days" class="band days">
+      <div class="band-inner">
+        <h2 class="section-heading">Three days in Amsterdam</h2>
+        <p class="section-lead">
+          Do iOS returns for its ninth edition after <a href="/2015">2015</a>,
+          <a href="/2016">2016</a>, <a href="/2018">2018</a>, <a href="/2022">2022</a>,
+          <a href="/2023">2023</a>, <a href="/2024">2024</a>, <a href="/2025">2025</a>, and
+          <a href="/2026">2026</a>.
         </p>
 
-        <p class="hero-dates">
-          <strong>Workshops:</strong> November 2 / <strong>Conference:</strong> November 3–4
+        <ol class="day-list">
+          {
+            days.map((day, index) => (
+              <li class="day-row" style={`--i: ${index}`}>
+                <div class="day-when">
+                  <span class="day-weekday">{day.weekday}</span>
+                  <strong class="day-date">{day.date}</strong>
+                </div>
+                <div class="day-copy">
+                  <h3>{day.title}</h3>
+                  <p>{day.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="cfp-note">
+          Call for papers opens in the coming months. First-time speakers are welcome —
+          subscribe above and we’ll tell you when submissions open.
         </p>
       </div>
     </section>
 
-    <section class="newsletter">
-      <h3>Stay Updated</h3>
-      <form
-        action="https://sendy.appforce1.net/subscribe"
-        method="POST"
-        accept-charset="utf-8"
-        class="newsletter-form"
-      >
-        <input
-          type="email"
-          name="email"
-          id="email"
-          placeholder="Your email address"
-          required
-        />
-        <div style="display: none;" aria-hidden="true">
-          <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off" />
-        </div>
-        <button type="submit" class="submit-button">Subscribe</button>
-        <input type="hidden" name="list" value="AdW3A892ID2J58BxyArjRhFw" />
-        <input type="hidden" name="subform" value="yes" />
-      </form>
-    </section>
-
-    <section class="highlights">
-      <section>
-        <p>
-          Do iOS is back in 2027. After 8 successful editions in <a href="/2015">2015</a>, <a href="/2016">2016</a>, <a href="/2018">2018</a>, <a href="/2022">2022</a>, <a href="/2023">2023</a>, <a href="/2024">2024</a>, <a href="/2025">2025</a>, and <a href="/2026">2026</a> we again invite you to join us in Amsterdam to celebrate iOS development in all its aspects.
-        </p>
-      </section>
-
-      <div class="highlights-grid">
-        <Card
-          title="Call for Papers"
-          body="Opening soon"
-          description="We'll open our call for papers in the coming months. First-time speaker? We'd love to hear from you. Stay tuned and subscribe above for updates."
-        />
-        <Card
-          title="Workshops"
-          body="November 2"
-          description="A day of in-depth workshops. Details and registration will be announced soon."
-        />
-        <Card
-          title="Two Days of Inspiring Talks"
-          body="November 3–4"
-          description="Connect with peers, share knowledge, and celebrate iOS development in the heart of Amsterdam."
-        />
+    <section class="band location-band">
+      <div class="band-inner">
+        <Location year={2027} />
       </div>
-    </section>
-
-    <section class="location">
-      <Location year={2027} />
     </section>
   </main>
-  <footer>
+
+  <footer class="page-footer">
     <Partners />
     <Footer year={2027} />
   </footer>
 </Layout>
 
 <style>
-  main {
-    max-width: 1200px;
+  .page-2027 {
+    width: 100%;
+  }
+
+  .band {
+    padding: 0 1rem 1.5rem;
+    width: 100%;
+  }
+
+  .band-inner {
+    width: min(1120px, 100%);
     margin: 0 auto;
-    padding: 0 1rem;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2rem 2.25rem;
+    border: 1px solid rgba(12, 31, 46, 0.06);
   }
 
-  .hero {
-    background: linear-gradient(135deg, #0a2463, var(--my-blue));
-    color: white;
-    padding: 1rem 1rem;
-    border-radius: 1rem;
-    margin-bottom: 1rem;
+  .newsletter .band-inner {
     text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f4fbfb 100%);
   }
 
-  .hero-content {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  h1 {
-    font-size: 4rem;
-    margin-bottom: 0.5rem;
-    margin-top: 1rem;
-  }
-
-  h2 {
-    font-size: 2rem;
-    font-weight: 300;
-    margin-bottom: 1rem;
-  }
-
-  .text-gradient {
-    background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-dates {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-  }
-
-  .newsletter {
-    background: #f1f2f6;
-    padding: 1rem 1rem;
-    border-radius: 1rem;
-    margin-bottom: 1rem;
-    text-align: center;
+  .newsletter .section-lead {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .newsletter-form {
     display: flex;
-    max-width: 500px;
+    max-width: 32rem;
     margin: 0 auto;
+    padding: 0.35rem;
+    background: var(--surface-muted);
+    border: 1px solid rgba(12, 31, 46, 0.08);
+    border-radius: var(--radius-md);
   }
 
   .newsletter-form input[type="email"] {
-    flex-grow: 1;
-    padding: 0.75rem 1rem;
-    border: none;
-    border-radius: 2rem 0 0 2rem;
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 0.9rem 1rem;
+    font: inherit;
     font-size: 1rem;
+    outline: none;
   }
 
   .submit-button {
-    background: var(--my-blue);
+    border: 0;
+    border-radius: calc(var(--radius-md) - 0.15rem);
+    background: var(--navy);
     color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0 2rem 2rem 0;
-    font-size: 1rem;
-    font-weight: bold;
+    font: inherit;
+    font-weight: 700;
+    padding: 0.9rem 1.35rem;
     cursor: pointer;
-    transition: background 0.3s ease;
+    transition: background 0.2s ease, transform 0.2s var(--ease-out);
   }
 
   .submit-button:hover {
-    background: #2980b9;
+    background: var(--teal);
+    transform: translateY(-1px);
   }
 
-  .highlights {
-    margin-bottom: 2rem;
+  .section-lead a {
+    color: var(--teal);
+    font-weight: 650;
+    text-decoration: none;
   }
 
-  .highlights-grid {
+  .section-lead a:hover {
+    text-decoration: underline;
+  }
+
+  .day-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .day-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: minmax(9rem, 12rem) 1fr;
+    gap: 1.25rem 2rem;
+    padding: 1.35rem 0;
+    border-top: 1px solid rgba(12, 31, 46, 0.08);
+    animation: row-rise 0.7s var(--ease-out) both;
+    animation-delay: calc(0.08s * var(--i));
+  }
+
+  .day-row:last-child {
+    border-bottom: 1px solid rgba(12, 31, 46, 0.08);
+  }
+
+  .day-weekday {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.25rem;
+  }
+
+  .day-date {
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text-secondary);
+  }
+
+  .day-copy h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.3rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  .day-copy p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    max-width: 36rem;
+  }
+
+  .cfp-note {
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 40rem;
+  }
+
+  .location-band :global(section) {
+    margin: 0;
+  }
+
+  .location-band :global(h2) {
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 750;
+  }
+
+  .page-footer {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto 2rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @keyframes row-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @media (max-width: 768px) {
-    .hero {
-      padding: 3rem 1rem;
+    .band-inner {
+      padding: 1.5rem 1.25rem 1.75rem;
     }
 
-    h1 {
-      font-size: 3rem;
-    }
-
-    h2 {
-      font-size: 1.5rem;
+    .day-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
     }
 
     .newsletter-form {
       flex-direction: column;
+      padding: 0.75rem;
     }
 
     .newsletter-form input[type="email"],
     .submit-button {
       width: 100%;
-      border-radius: 2rem;
-      margin-bottom: 1rem;
     }
   }
 </style>

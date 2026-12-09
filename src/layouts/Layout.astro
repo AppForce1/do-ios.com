@@ -19,7 +19,8 @@ const {
   nav = "default",
 } = Astro.props;
 
-const bodyClass = theme === "2026" ? "theme-2026" : undefined;
+const bodyClass =
+  theme === "2026" ? "theme-2026" : theme === "2027" ? "theme-2027" : undefined;
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname, Astro.site)
   : undefined;
