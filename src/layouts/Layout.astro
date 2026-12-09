@@ -1,19 +1,20 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import EventSchema2026 from '../components/seo/EventSchema2026.astro';
+import EventSchema2027 from '../components/seo/EventSchema2027.astro';
 
 export interface Props {
   title: string;
   description?: string;
   ogImage?: string;
-  theme?: "2026";
+  theme?: "2026" | "2027";
   nav?: "default" | "compact";
 }
 
 const {
   title,
   description = "Do iOS is the iOS developer conference in Amsterdam. Join workshops, talks, and Europe's iOS community.",
-  ogImage = "https://do-ios.com/images/card.png?v=2026",
+  ogImage = "https://do-ios.com/images/card.png?v=2027",
   theme,
   nav = "default",
 } = Astro.props;
@@ -55,6 +56,7 @@ const canonicalURL = Astro.site
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
     {theme === "2026" && <EventSchema2026 />}
+    {theme === "2027" && <EventSchema2027 />}
     <!-- Cronitor RUM -->
     <script async src="https://rum.cronitor.io/script.js"></script>
     <script>

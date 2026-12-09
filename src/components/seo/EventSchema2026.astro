@@ -4,7 +4,7 @@ import data from "../../data/data-2026.json";
 const site = "https://do-ios.com";
 
 function personId(name: string) {
-  return `${site}/#person-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  return `${site}/2026/#person-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
 
 const confirmedSpeakers = data.speakers.filter((speaker) => !speaker.placeholder);
@@ -51,7 +51,7 @@ const eventSchema = {
     ...personNodes,
     {
       "@type": "Event",
-      "@id": `${site}/#event-2026`,
+      "@id": `${site}/2026/#event-2026`,
       name: "Do iOS 2026 — iOS Developer Conference",
       description:
         "Do iOS 2026 took place November 10–12 at NEMO Science Museum in Amsterdam: hands-on workshops, talks, and networking with Europe's iOS community.",
@@ -61,7 +61,7 @@ const eventSchema = {
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       inLanguage: "en",
       image: `${site}/images/card.png?v=2026`,
-      url: `${site}/`,
+      url: `${site}/2026/`,
       location: venueLocation,
       organizer: {
         "@id": `${site}/#organization`,

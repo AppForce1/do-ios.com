@@ -1,0 +1,367 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/theme-2026.css";
+import Hero2026 from "../../components/Hero2026.astro";
+import HighlightCard2026 from "../../components/HighlightCard2026.astro";
+import Hosts from "../../components/Hosts2026.astro";
+import Speakers from "../../components/Speakers2026.astro";
+import Support from "../../components/Support2026.astro";
+import Location from "../../components/Location.astro";
+import Sponsors from "../../components/Sponsors2026.astro";
+import Agenda from "../../components/Agenda2026.astro";
+import Partners from "../../components/Partners.astro";
+import Footer from "../../components/Footer.astro";
+import Faq2026 from "../../components/Faq2026.astro";
+
+const pageTitle = "Do iOS 2026 — iOS Developer Conference in Amsterdam";
+const pageDescription =
+  "Do iOS 2026 took place in Amsterdam, November 10–12. Workshops on Nov 10 and talks on Nov 11–12 at NEMO Science Museum.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  theme="2026"
+  ogImage="https://do-ios.com/images/card.png?v=2026"
+>
+  <main class="page-2026">
+    <aside class="next-edition" aria-label="Latest edition">
+      <a href="/" class="next-edition-link">
+        <span class="next-edition-label">Latest edition</span>
+        <strong>Do iOS 2027</strong>
+        <span class="next-edition-meta">November 2–4 · Amsterdam · NEMO Science Museum</span>
+      </a>
+    </aside>
+
+    <Hero2026 />
+
+    <section class="newsletter panel">
+      <h2 class="section-heading">Do iOS 2026 is over</h2>
+      <p class="section-lead">
+        Do iOS 2027 is November 2, 3 and 4. Get news about Do iOS and future editions.
+      </p>
+      <form
+        action="https://sendy.appforce1.net/subscribe"
+        method="POST"
+        accept-charset="utf-8"
+        class="newsletter-form"
+      >
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="Your email address"
+          required
+        />
+        <div style="display: none;" aria-hidden="true">
+          <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off" />
+        </div>
+        <button type="submit" class="submit-button">Subscribe</button>
+        <input type="hidden" name="list" value="AdW3A892ID2J58BxyArjRhFw" />
+        <input type="hidden" name="subform" value="yes" />
+      </form>
+    </section>
+
+    <section class="highlights">
+      <p class="intro-copy">
+        Do iOS 2026 was the eighth edition. After editions in <a href="/2015">2015</a>, <a href="/2016">2016</a>, <a href="/2018">2018</a>, <a href="/2022">2022</a>, <a href="/2023">2023</a>, <a href="/2024">2024</a>, and <a href="/2025">2025</a>, we gathered again in Amsterdam to celebrate iOS development in all its aspects.
+      </p>
+
+      <div class="highlights-grid">
+        <HighlightCard2026
+          accent="workshops"
+          title="Workshop: Intro to Foundation Models"
+          body="November 10 · Daniel Steinberg"
+          description="Learn on-device Foundation Models with sessions, prompts, instructions, and tools — then this year’s additions including private cloud compute, images, and evaluations."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="workshops"
+          title="Workshop: Building production-ready AI with Apple Foundation Models, Gemini and Firebase"
+          body="November 10 · Peter Friese"
+          description="Learn how to build a meal planning app and calorie tracker using Apple’s Foundation Models, Gemini, and Firebase AI Logic."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Making your iOS SaMD ready for FDA Testing"
+          body="November 11 · Alex Antonov"
+          description="Preparing an iOS medical app for FDA approval — code, documentation, security features, and generating SBOMs without Package.swift."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Rust for iOS Developers: More Swifty than Swift"
+          body="November 12 · Douglas Hill"
+          description="An introduction to Rust for iOS developers — tooling, typing, enums, safety, and memory management through a Swift-shaped lens."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: When Your Expertise Stops Feeling Relevant"
+          body="November 12 · Ekaterina Volkova"
+          description="How to adapt, stay confident, and remain resilient when constant technological change makes your expertise feel outdated."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Building Scalable Apps using SwiftUI"
+          body="November 11 · Raluca Bujor"
+          description="Architect a design system with reusable, accessible, and testable components to scale SwiftUI apps without losing velocity or consistency."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Lessons from Extending Obsidian for iOS"
+          body="November 11 · Dharam Kapila"
+          description="Advanced App Intents — filesystem access, JSContext bridging, rich return types, and runtime execution modes from Obsidian’s iOS app."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Building Hybrid, Agentic Apps with Apple’s Foundation Models Framework"
+          body="November 11 · Peter Friese"
+          description="A blueprint for intelligent, agentic features with Apple’s Foundation Models — on-device and with cloud models like PCC, Claude, and Gemini."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Behind The Walls: Penetrating A Secure System"
+          body="November 12 · Cyril Cermak"
+          description="A live demo attempting to break into a “secure” iOS app on a jailbroken device — runtime checks, secure communication, and what those failures mean for app design."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: visionOS in Production: Real Business Use Cases"
+          body="November 11 · Matvei Novoselov"
+          description="Where spatial computing already creates practical value in retail, real estate, healthcare, training, and industry — and how to tell product-fit from novelty."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: How to Train Your Designer"
+          body="November 12 · Caitlin Steele"
+          description="When design handoffs feel like dragon raids: Object-Oriented UX as a way to interrogate specs, structure AI output, and close the gap between what design means and what you ship."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Custom SF Symbols: Fun… but not easy!"
+          body="November 12 · Bruno Scheele"
+          description="Custom SF Symbols give you Apple’s flexibility in your own icon set — from existing icons to hand-crafted symbols in every weight."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: SwiftUI Is One Graph"
+          body="November 12 · Mihaela Mihaljevic"
+          description="SwiftUI is a demand-driven graph, not a diffed view tree — measured against the shipping framework and Apple’s patents, then rebuilt in pure Swift."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Designing for All Screen Sizes"
+          body="November 11 · Emanuele Agosta"
+          description="Design for the axis, not the device: a universal approach to adaptive apps from a compact 6-inch screen to a multi-display fold and a 3D window."
+          href="#agenda"
+        />
+        <HighlightCard2026
+          accent="talks"
+          title="Talk: Do iOS: The Real History"
+          body="November 12 · Jeroen Leenarts"
+          description="A trip down memory lane: why Do iOS was created, and how it evolved over the years."
+          href="#agenda"
+        />
+      </div>
+    </section>
+
+    <section class="panel">
+      <Location year={2026} past />
+    </section>
+
+    <section class="panel">
+      <Hosts />
+    </section>
+
+    <section class="panel">
+      <Speakers />
+    </section>
+
+    <section class="panel">
+      <Agenda />
+    </section>
+
+    <section class="panel">
+      <Support />
+    </section>
+
+    <section class="panel">
+      <Sponsors />
+    </section>
+
+    <section class="panel">
+      <Faq2026 />
+    </section>
+  </main>
+  <footer class="page-footer">
+    <Partners />
+    <Footer year={2026} />
+  </footer>
+</Layout>
+
+<style>
+  .page-2026 {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+  }
+
+  .next-edition {
+    margin-bottom: 1.25rem;
+  }
+
+  .next-edition-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #0a2463, var(--my-violet));
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .next-edition-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(10, 36, 99, 0.24);
+  }
+
+  .next-edition-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .next-edition-link strong {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .next-edition-meta {
+    font-size: 1rem;
+    opacity: 0.92;
+  }
+
+  .panel {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .intro-copy {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0 0 1.75rem;
+    max-width: 52rem;
+  }
+
+  .intro-copy a {
+    color: var(--my-blue);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .intro-copy a:hover {
+    text-decoration: underline;
+  }
+
+  .highlights {
+    margin-bottom: 1.25rem;
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .newsletter {
+    text-align: center;
+  }
+
+  .newsletter .section-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--surface-muted);
+    padding: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .newsletter-form input[type="email"] {
+    flex-grow: 1;
+    padding: 0.85rem 1.1rem;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    background: transparent;
+    outline: none;
+  }
+
+  .submit-button {
+    background: var(--my-blue);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .submit-button:hover {
+    background: var(--my-violet);
+    transform: translateY(-1px);
+  }
+
+  .page-footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .panel {
+      padding: 1.25rem;
+    }
+
+    .newsletter-form {
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+    }
+
+    .newsletter-form input[type="email"],
+    .submit-button {
+      width: 100%;
+      border-radius: 0.75rem;
+    }
+  }
+</style>

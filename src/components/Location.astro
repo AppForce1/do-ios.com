@@ -6,10 +6,10 @@ export interface Props {
   year?: number;
   past?: boolean;
 }
-const { year = 2026, past = false } = Astro.props;
+const { year = 2027, past = false } = Astro.props;
 ---
 
-<section>
+<section id="location">
   <h2>Conference Location</h2>
   <p>
     Do iOS {year} {past ? "took place" : "takes place"} at <strong>NEMO Science Museum</strong> in central Amsterdam,

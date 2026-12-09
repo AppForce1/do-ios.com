@@ -4,12 +4,11 @@
 
 ## Current edition
 
-- [Do iOS 2026](https://do-ios.com/): November 10–12, 2026. Workshop day on Nov 10; conference talks Nov 11–12.
-- Live schedule: https://do-ios.com/now
-- Call for Papers: https://forms.gle/723He2D82wB1Q1jx8 (closes August 16, 2026)
+- [Do iOS 2027](https://do-ios.com/): November 2–4, 2027. Workshop day on Nov 2; conference talks Nov 3–4.
 
 ## Past editions (indexed)
 
+- [Do iOS 2026](https://do-ios.com/2026/)
 - [Do iOS 2025](https://do-ios.com/2025/)
 - [Do iOS 2024](https://do-ios.com/2024/)
 - [Do iOS 2023](https://do-ios.com/2023/)
